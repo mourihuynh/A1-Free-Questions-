@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>English A1 Practice</title>
+<meta name="claude:search" content="Trang luyện tiếng Anh trình độ A1 gồm 5 thẻ: nghe, nói (ghi âm và chấm phát âm), đọc, viết và liên hệ. Mỗi kỹ năng có 25 câu hỏi kèm đáp án và giải thích bằng tiếng Việt. Giao diện dạng thẻ tab, giống một bài luyện tập ngoại ngữ trực tuyến.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--tx:#1d2433;--mut:#5d6679;--pri:#2f6fed;--priT:#fff;--ok:#1a8f4c;--okb:#e3f6ea;--bad:#c62f3a;--badb:#fde8ea;--bd:#dde3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121620;--card:#1c2230;--tx:#e8ecf5;--mut:#9aa4ba;--pri:#6b9bff;--priT:#0d1220;--ok:#5fd18d;--okb:#17301f;--bad:#ff7b84;--badb:#3a1c20;--bd:#2e3649;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121620;--card:#1c2230;--tx:#e8ecf5;--mut:#9aa4ba;--pri:#6b9bff;--priT:#0d1220;--ok:#5fd18d;--okb:#17301f;--bad:#ff7b84;--badb:#3a1c20;--bd:#2e3649;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:1 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--pri);color:var(--priT);border-color:var(--pri)}
+.panel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:10px}
+.panel.on{display:block}
+h2{margin:0 0 6px;font-size:1.15rem}
+.q{font-weight:600;margin:14px 0 8px}
+.box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.1rem}
+button.b{background:var(--pri);color:var(--priT);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+button.b.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+button.b.rec{background:var(--bad);color:#fff}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}
+.w.ok{color:var(--ok);font-weight:700}.w.bad{color:var(--bad);font-weight:700;text-decoration:underline}
+.mut{color:var(--mut);font-size:.92rem}
+a.big{display:block;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;margin:8px 0;color:var(--pri);font-weight:600;text-decoration:none}
+audio{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📘 English A1 Practice</h1>
+<p class="sub">Luyện 4 kỹ năng tiếng Anh cơ bản – nghe, nói, đọc, viết.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-t="p1">🎧 Nghe</button>
+<button role="tab" aria-selected="false" data-t="p2">🎤 Nói</button>
+<button role="tab" aria-selected="false" data-t="p3">📖 Đọc</button>
+<button role="tab" aria-selected="false" data-t="p4">✍️ Viết</button>
+<button role="tab" aria-selected="false" data-t="p5">📞 Liên hệ</button>
+</div>
+
+<section class="panel on" id="p1">
+<h2>Luyện nghe (A1)</h2>
+<p class="mut">Nghe đoạn giới thiệu ngắn (tốc độ chậm) rồi trả lời câu hỏi. Bạn có thể nghe lại nhiều lần.</p>
+<button class="b" onclick="speak(L,0.65)">▶ Nghe chậm</button>
+<button class="b alt" onclick="speak(L,0.9)">▶ Nghe bình thường</button>
+<div class="q" id="lq"></div>
+<div id="lo"></div>
+<div class="fb" id="lf"></div>
+<button class="b alt" onclick="document.getElementById('lt').style.display='block'">Xem lời thoại</button>
+<div class="box" id="lt" style="display:none"></div>
+</section>
+
+<section class="panel" id="p2">
+<h2>Luyện nói (A1)</h2>
+<p class="mut">Nghe mẫu, bấm ghi âm và đọc to câu dưới đây, rồi bấm dừng để nhận kết quả.</p>
+<div class="box" id="sp"></div>
+<button class="b alt" onclick="speak(S,0.7)">🔊 Nghe mẫu</button>
+<button class="b" id="rb" onclick="toggleRec()">🎙 Bắt đầu ghi âm</button>
+<audio id="pb" controls style="display:none"></audio>
+<div class="fb" id="sf"></div>
+<p class="mut" id="sn"></p>
+</section>
+
+<section class="panel" id="p3">
+<h2>Luyện đọc (A1)</h2>
+<div class="box" id="rt"></div>
+<div class="q" id="rq"></div>
+<div id="ro"></div>
+<div class="fb" id="rf"></div>
+</section>
+
+<section class="panel" id="p4">
+<h2>Luyện viết (A1)</h2>
+<div class="q">Sắp xếp các từ sau thành một câu đúng:</div>
+<div class="box"><b id="wt"></b></div>
+<input type="text" id="wi" placeholder="Viết câu của bạn ở đây..." autocomplete="off">
+<button class="b" onclick="checkW()">Kiểm tra</button>
+<div class="fb" id="wf"></div>
+</section>
+
+<section class="panel" id="p5">
+<h2>Liên hệ</h2>
+<a class="big" href="tel:0767096955">📞 0767096955</a>
+<a class="big" href="mailto:j.mourihuynh@gmail.com">✉️ j.mourihuynh@gmail.com</a>
+</section>
+</div>
+
+<script>
+var L="",S="",ix=[0,0,0,0];
+function rows(s){return s.trim().split("\n").map(function(r){return r.split("|")})}
+function nm(s){return s.toLowerCase().replace(/’/g,"'").replace(/[^a-z\s']/g,' ').split(/\s+/).filter(Boolean).join(' ')}
+var LI=rows(`Hello! My name is Anna. I am ten years old. I like cats.|How old is Anna?|9;10;11|1|Anna nói "ten" = 10 tuổi.
+I have two brothers and one sister.|How many brothers does he have?|1;2;3|1|"two brothers" = hai anh/em trai.
+My birthday is in May.|When is the birthday?|March;May;July|1|"May" = tháng Năm.
+She is a teacher. She works in a school.|Where does she work?|In a hospital;In a school;In a shop|1|"in a school" = trong trường học.
+It is Monday. I go to work at eight o'clock.|What time does he go to work?|7:00;8:00;9:00|1|"eight o'clock" = 8 giờ.
+I like pizza but I don't like fish.|What does he NOT like?|Pizza;Fish;Rice|1|"don't like fish" = không thích cá.
+The bag is on the table.|Where is the bag?|On the table;Under the table;On the chair|0|"on the table" = trên bàn.
+My father drives a bus.|What is his job?|Teacher;Doctor;Bus driver|2|"drives a bus" = lái xe buýt.
+Today is sunny and hot.|What is the weather like?|Rainy;Sunny;Cold|1|"sunny" = có nắng.
+I have a red car and a blue bike.|What colour is the bike?|Red;Blue;Green|1|"blue bike" = xe đạp màu xanh dương.
+Lan is at the market. She buys three apples.|How many apples does she buy?|2;3;4|1|"three" = 3.
+We have English class on Tuesday.|Which day is English class?|Monday;Tuesday;Friday|1|Tuesday = thứ Ba.
+My cat is under the bed.|Where is the cat?|Under the bed;On the bed;In the box|0|"under" = bên dưới.
+He gets up at six and eats breakfast.|What does he do after getting up?|Eats breakfast;Goes to school;Plays football|0|"eats breakfast" = ăn sáng.
+This book is five dollars.|How much is the book?|$4;$5;$15|1|"five" = 5 (khác "fifteen" = 15).
+I live in Da Nang with my grandmother.|Who does he live with?|Mother;Grandmother;Friend|1|"grandmother" = bà.
+There are four chairs in the room.|How many chairs are there?|3;4;5|1|"four" = 4.
+Mai likes swimming. She swims on Sunday.|When does Mai swim?|Saturday;Sunday;Monday|1|Sunday = Chủ nhật.
+I am hungry. I want some rice.|What does he want?|Water;Rice;Bread|1|"some rice" = một ít cơm.
+The shop opens at nine and closes at five.|When does the shop close?|At five;At nine;At seven|0|"closes at five" = đóng cửa lúc 5 giờ.
+My mother is a nurse. She is very kind.|What is the mother like?|Kind;Tall;Angry|0|"very kind" = rất tốt bụng.
+I go to school by bus every day.|How does he go to school?|By bike;By bus;On foot|1|"by bus" = bằng xe buýt.
+Peter is twenty. He is a student.|What is Peter?|A teacher;A student;A doctor|1|"a student" = sinh viên.
+My phone is in my bag, not on the desk.|Where is the phone?|In the bag;On the desk;In the car|0|"in my bag" = trong cặp.
+We eat dinner at seven in the evening.|When do they eat dinner?|Morning;Afternoon;Evening|2|"in the evening" = buổi tối.`);
+var SP=`Hello, my name is Lan. I am from Vietnam.
+How are you today? I am fine, thank you.
+I have a small family.
+This is my friend. Her name is Mai.
+I like apples and bananas.
+What is your name?
+I live in Ho Chi Minh City.
+My favourite colour is blue.
+I get up at six o'clock.
+She is a good teacher.
+We go to school by bike.
+Can you help me, please?
+It is a sunny day today.
+I do not like coffee.
+He has two dogs.
+Where is the bathroom?
+My birthday is in July.
+I want a glass of water.
+They are playing football.
+Nice to meet you.
+How much is this shirt?
+I study English every day.
+The book is on the table.
+Let's go to the park.
+See you tomorrow. Goodbye!`.split("\n");
+var RE=rows(`Tom is eleven. He lives in Hanoi. He goes to school by bike.|How does Tom go to school?|By bus;By bike;On foot|1|"by bike" = bằng xe đạp.
+Lisa has a cat. The cat is white. It likes milk.|What colour is the cat?|Black;White;Brown|1|"The cat is white" = mèo màu trắng.
+My room is small. It has a bed, a desk and a lamp.|What is in the room?|A sofa;A desk;A TV|1|Phòng có a bed, a desk, a lamp (giường, bàn, đèn).
+Ben gets up at 7. He has breakfast at 7:30. He goes to school at 8.|When does Ben have breakfast?|7:00;7:30;8:00|1|"breakfast at 7:30" = ăn sáng lúc 7:30.
+Anna is from Canada. She is a nurse. She is 28.|What is Anna's job?|Teacher;Nurse;Student|1|"She is a nurse" = cô ấy là y tá.
+There is a park near my house. I play there on Sundays.|When does he play in the park?|Saturdays;Sundays;Fridays|1|"on Sundays" = vào Chủ nhật.
+Hoa likes fruit. She eats an orange every day.|What does Hoa eat every day?|An apple;An orange;A banana|1|"an orange" = một quả cam.
+The shop is next to the bank. It opens at 9.|Where is the shop?|Next to the bank;Behind the bank;In front of the school|0|"next to" = bên cạnh.
+It is cold today. I wear a coat and a hat.|What does he wear?|A coat and a hat;A T-shirt;Shorts|0|Trời lạnh nên mặc áo khoác và đội mũ.
+Sam has two sisters. Their names are Kate and Jane.|How many sisters does Sam have?|One;Two;Three|1|"two sisters" = hai chị/em gái.
+We have lunch at 12. We eat rice and fish.|What do they eat for lunch?|Rice and fish;Bread and eggs;Noodles|0|"rice and fish" = cơm và cá.
+Linh studies English on Monday and Friday.|When does Linh study English?|Monday and Friday;Tuesday and Thursday;Every day|0|Văn bản nêu rõ thứ Hai và thứ Sáu.
+My uncle is a driver. He drives a taxi in Hue.|Where does the uncle work?|Hanoi;Hue;Da Nang|1|"in Hue" = ở Huế.
+I have a new phone. It is black and very light.|What colour is the phone?|White;Black;Red|1|"black" = màu đen.
+Mr Brown is 40. He is tall. He has short hair.|What is Mr Brown like?|Short;Tall;Young|1|"tall" = cao ("short hair" chỉ là tóc ngắn).
+The train leaves at 6 p.m. and arrives at 9 p.m.|When does the train leave?|6 p.m.;9 p.m.;6 a.m.|0|"leaves at 6 p.m." = rời ga lúc 6 giờ chiều.
+I like summer. It is hot and I can swim.|Why does he like summer?|He can swim;He can ski;It is cold|0|"I can swim" = bơi được.
+Nam has a bike. He rides it to the park every Saturday.|When does Nam ride to the park?|Sunday;Saturday;Monday|1|"every Saturday" = mỗi thứ Bảy.
+Our teacher is Ms Hoa. She is kind and funny.|Who is Ms Hoa?|A doctor;Their teacher;Their mother|1|"Our teacher is Ms Hoa" = giáo viên của họ.
+The cake is on the table. It is for Mai's birthday.|Who is the cake for?|Mai;Nam;Lan|0|"for Mai's birthday" = cho sinh nhật của Mai.
+I am hungry. I eat two sandwiches.|How many sandwiches does he eat?|One;Two;Three|1|"two sandwiches" = hai chiếc bánh mì.
+Jack plays the guitar. He can't sing.|What can Jack NOT do?|Play the guitar;Sing;Dance|1|"can't sing" = không hát được.
+My house has a garden. There are many flowers in it.|What is in the garden?|Flowers;Cars;Books|0|"many flowers" = nhiều hoa.
+The bank is closed on Sunday.|When is the bank closed?|Saturday;Sunday;Monday|1|"closed on Sunday" = đóng cửa Chủ nhật.
+Rosa wakes up late. She is late for school.|Why is Rosa late?|She wakes up late;Her bike is broken;It is rainy|0|"wakes up late" = dậy muộn.`);
+var W=rows(`a / is / She / teacher|She is a teacher.|Chủ ngữ + is + danh từ; viết hoa đầu câu.
+name / My / Lan / is|My name is Lan.|"My name is..." dùng để giới thiệu tên.
+I / years / am / ten / old|I am ten years old.|Nói tuổi: I am + số + years old.
+likes / She / cats|She likes cats.|Chủ ngữ ngôi thứ ba số ít (She) thì động từ thêm -s: likes.
+from / are / you / Where|Where are you from?|Từ hỏi Where đứng đầu, sau đó are + chủ ngữ + from.
+have / I / brother / a|I have a brother.|have + a + danh từ số ít.
+is / the / on / book / table / The|The book is on the table.|"on" = trên; cấu trúc: S + is + giới từ + nơi chốn.
+do / English / I / study / not|I do not study English.|Phủ định thì hiện tại đơn: do not + động từ nguyên mẫu.
+he / Is / a / student|Is he a student?|Câu hỏi với to be: đưa Is lên đầu câu.
+at / get / I / six / up|I get up at six.|Giờ giấc dùng giới từ "at".
+She / school / goes / by / to / bike|She goes to school by bike.|She đi với goes; "by bike" = bằng xe đạp.
+water / want / I / some|I want some water.|want + some + danh từ không đếm được.
+They / football / playing / are|They are playing football.|Hiện tại tiếp diễn: are + V-ing.
+dogs / has / two / He|He has two dogs.|Với He dùng has, không dùng have.
+live / in / We / Hanoi|We live in Hanoi.|"in" + tên thành phố.
+is / favourite / My / blue / colour|My favourite colour is blue.|Tính từ sở hữu My đứng trước danh từ.
+your / What / name / is|What is your name?|What + is + your name: hỏi tên.
+are / How / you|How are you?|Câu hỏi thăm sức khỏe: How + are + you.
+not / is / He / tall|He is not tall.|Phủ định của to be: is not.
+nurse / mother / is / My / a|My mother is a nurse.|Nghề nghiệp: S + is + a + nghề.
+park / the / to / Let's / go|Let's go to the park.|Let's + động từ nguyên mẫu = hãy cùng...
+Do / you / like / pizza|Do you like pizza?|Câu hỏi thường: Do + chủ ngữ + động từ?
+This / my / is / friend|This is my friend.|This is... dùng để giới thiệu người.
+house / is / near / the / school / My|My house is near the school.|"near" = gần.
+can / swim / She|She can swim.|can + động từ nguyên mẫu, không thêm -s.`);
+function go(k,d){
+ if(k==1&&rec&&rec.state==='recording'){$('sn').textContent='Hãy bấm dừng ghi âm trước khi đổi câu.';return}
+ ix[k]=(ix[k]+d+25)%25;render(k);
+}
+function render(k){
+ var i=ix[k],t;$('n'+k).textContent='– Câu '+(i+1)+'/25';
+ if(k==0){t=LI[i];L=t[0];$('lq').textContent='Question: '+t[1];$('lt').style.display='none';$('lt').textContent=t[0];quiz('lo','lf',t[2].split(';'),+t[3],t[4])}
+ if(k==1){S=SP[i];$('sp').textContent=S;var a=$('pb');a.style.display='none';a.removeAttribute('src');$('sf').className='fb';$('sn').textContent=''}
+ if(k==2){t=RE[i];$('rt').textContent=t[0];$('rq').textContent='Question: '+t[1];quiz('ro','rf',t[2].split(';'),+t[3],t[4])}
+ if(k==3){$('wt').textContent=W[i][0];$('wi').value='';$('wf').className='fb'}
+}
+function $(i){return document.getElementById(i)}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('#tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+ if(window.speechSynthesis)speechSynthesis.cancel();
+}});
+function speak(t,r){
+ if(!window.speechSynthesis){alert("Trình duyệt chưa hỗ trợ đọc giọng nói.");return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r;speechSynthesis.speak(u);
+}
+function quiz(boxId,fbId,opts,ans,expl){
+ var box=$(boxId),fb=$(fbId);box.innerHTML='';fb.className='fb';
+ opts.forEach(function(o,i){
+  var b=document.createElement('button');b.className='opt';b.textContent=o;
+  b.onclick=function(){
+   box.querySelectorAll('.opt').forEach(function(x,j){x.disabled=true;if(j===ans)x.classList.add('ok')});
+   var good=i===ans;if(!good)b.classList.add('bad');
+   fb.className='fb show '+(good?'ok':'bad');
+   fb.innerHTML=(good?'✅ Chính xác! ':'❌ Chưa đúng. Đáp án: <b>'+opts[ans]+'</b>. ')+expl;
+  };
+  box.appendChild(b);
+ });
+}
+
+function norm(s){return s.toLowerCase().replace(/[^a-z\s']/g,' ').split(/\s+/).filter(Boolean)}
+function checkW(){
+ var fb=$('wf'),it=W[ix[3]];
+ var good=nm($('wi').value)===nm(it[1]);
+ fb.className='fb show '+(good?'ok':'bad');
+ fb.innerHTML=(good?'✅ Chính xác! ':'❌ Chưa đúng. ')+'Đáp án: <b>'+it[1]+'</b><br>Giải thích: '+it[2];
+}
+
+var rec=null,chunks=[],recog=null,heard='',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function toggleRec(){
+ var btn=$('rb');
+ if(rec&&rec.state==='recording'){rec.stop();if(recog)try{recog.stop()}catch(e){}btn.textContent='🎙 Bắt đầu ghi âm';btn.classList.remove('rec');return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){$('sn').textContent='Trình duyệt chưa hỗ trợ ghi âm.';return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+  chunks=[];heard='';rec=new MediaRecorder(st);
+  rec.ondataavailable=function(e){chunks.push(e.data)};
+  rec.onstop=function(){
+   st.getTracks().forEach(function(t){t.stop()});
+   var a=$('pb');a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.style.display='block';
+   setTimeout(grade,600);
+  };
+  rec.start();btn.textContent='⏹ Dừng ghi âm';btn.classList.add('rec');$('sf').className='fb';
+  $('sn').textContent=SR?'Đang nghe... hãy đọc to câu mẫu.':'Trình duyệt này không chấm phát âm tự động; hãy nghe lại bản ghi và so với bản mẫu.';
+  if(SR){recog=new SR();recog.lang='en-US';recog.continuous=true;recog.interimResults=false;
+   recog.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++)heard+=' '+e.results[i][0].transcript};
+   try{recog.start()}catch(e){}}
+ }).catch(function(){$('sn').textContent='Không thể truy cập micro. Hãy cho phép quyền micro trong trình duyệt (hoặc mở trang ở tab riêng).'});
+}
+function grade(){
+ if(!SR)return;var fb=$('sf');
+ if(!heard.trim()){fb.className='fb show bad';fb.textContent='Chưa nhận được giọng nói. Hãy thử lại, nói to và rõ hơn.';return}
+ var hw=norm(heard),tw=S.split(/\s+/),ok=0,out=[];
+ tw.forEach(function(w){var n=norm(w)[0]||'';var g=hw.indexOf(n)>-1;if(g)ok++;out.push('<span class="w '+(g?'ok':'bad')+'">'+w+'</span>')});
+ var sc=Math.round(ok/tw.length*100);
+ fb.className='fb show '+(sc>=80?'ok':'bad');
+ fb.innerHTML='<b>Điểm: '+sc+'%</b><br>'+out.join(' ')+'<br><span class="mut">Máy nghe được: "'+heard.trim()+'"</span><br>'+(sc>=80?'🎉 Phát âm rất tốt!':'Từ màu đỏ gạch chân cần luyện lại: bấm "Nghe mẫu", bắt chước chậm từng từ rồi ghi âm lại.');
+ $('sn').textContent='';
+}
+[0,1,2,3].forEach(function(k){
+ var h=document.querySelector('#p'+(k+1)+' h2');
+ h.insertAdjacentHTML('beforeend',' <span class="mut" id="n'+k+'"></span>');
+ var d=document.createElement('div');
+ d.innerHTML='<button class="b alt" onclick="go('+k+',-1)">◀ Câu trước</button><button class="b alt" onclick="go('+k+',1)">Câu tiếp ▶</button>';
+ h.parentNode.appendChild(d);render(k);
+});
+</script>
+</body>
+</html>
